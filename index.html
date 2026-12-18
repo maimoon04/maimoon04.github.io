@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maimoon Ishtiaq — Unity Developer | 300M+ Downloads Shipped</title>
+<title>Maimoon Ishtiaq — Senior Unity Developer | Mobile Games</title>
 <meta name="description" content="Unity Developer in Lahore, Pakistan with 5+ years shipping live mobile titles. Currently building word-puzzle games in Cerberus X for PeopleFun (TripleDot). Previously contributed to Scary Teacher 3D — 300M+ downloads.">
 <meta name="author" content="Maimoon Ishtiaq">
 <link rel="canonical" href="https://maimoon04.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maimoon04.github.io/">
-<meta property="og:title" content="Maimoon Ishtiaq — Unity Developer | 300M+ Downloads Shipped">
-<meta property="og:description" content="5+ years shipping live mobile titles. Engine-level development in Cerberus X for PeopleFun (TripleDot). Contributed to Scary Teacher 3D — 300M+ downloads.">
+<meta property="og:title" content="Maimoon Ishtiaq — Senior Unity Developer | Mobile Games">
+<meta property="og:description" content="Unity and C# developer, 5.5 years on free-to-play mobile games: Scary Teacher 3D live team (300M+ downloads) and four live PeopleFun word games. Open to remote work and relocation.">
 <meta property="og:image" content="https://maimoon04.github.io/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Maimoon Ishtiaq">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Maimoon Ishtiaq — Unity Developer | 300M+ Downloads Shipped">
-<meta name="twitter:description" content="5+ years shipping live mobile titles. Engine-level development in Cerberus X for PeopleFun (TripleDot). Contributed to Scary Teacher 3D — 300M+ downloads.">
+<meta name="twitter:title" content="Maimoon Ishtiaq — Senior Unity Developer | Mobile Games">
+<meta name="twitter:description" content="Unity and C# developer, 5.5 years on free-to-play mobile games: Scary Teacher 3D live team (300M+ downloads) and four live PeopleFun word games. Open to remote work and relocation.">
 <meta name="twitter:image" content="https://maimoon04.github.io/img/og-image.png">
 
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -891,6 +891,27 @@ footer span { color: var(--accent); }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── AI LAYER ── */
+#ai-bg { position:absolute; inset:0; width:100%; height:100%; opacity:0.55; pointer-events:none; }
+.boot-log { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 1rem; letter-spacing: 1px; min-height: 1.4em; position: relative; z-index: 2; }
+.boot-log .ok { color: var(--accent); }
+.ai-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media(max-width:800px){ .ai-grid{grid-template-columns:1fr;} }
+.ai-panel { background: var(--panel); border: 1px solid var(--border); padding: 1.4rem; position: relative; }
+.ai-panel h3 { font-family: var(--pixel); font-size: 10px; color: var(--accent2); margin-bottom: 1rem; letter-spacing: 1px; line-height: 1.8; }
+.ai-panel ul { list-style: none; font-size: 16px; }
+.ai-panel li { padding: 0.35rem 0 0.35rem 1.2rem; position: relative; }
+.ai-panel li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+.ai-panel li strong { color: var(--accent); font-weight: 600; }
+.arena-wrap { grid-column: 1 / -1; background: var(--bg2); border: 1px solid var(--border); padding: 1rem; }
+.arena-head { display:flex; justify-content: space-between; align-items:center; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: .6rem; letter-spacing: 1px; flex-wrap: wrap; gap: .5rem; }
+.arena-state { font-family: var(--pixel); font-size: 9px; padding: 4px 8px; border: 1px solid var(--accent); color: var(--accent); }
+.arena-state.chase { border-color: var(--warn); color: var(--warn); }
+.arena-state.attack { border-color: var(--accent3); color: var(--accent3); }
+#arena { width: 100%; height: 220px; display: block; background:
+  linear-gradient(var(--border) 1px, transparent 1px) 0 0/20px 20px,
+  linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0/20px 20px; }
 </style>
 </head>
 <body>
@@ -903,6 +924,7 @@ footer span { color: var(--accent); }
   <ul class="nav-links">
     <li><a href="#about">ABOUT</a></li>
     <li><a href="#skills">SKILLS</a></li>
+    <li><a href="#ai">AI</a></li>
     <li><a href="#projects">PROJECTS</a></li>
     <li><a href="#experience">XP LOG</a></li>
     <li><a href="#education">PROFILE</a></li>
@@ -916,39 +938,41 @@ footer span { color: var(--accent); }
 <!-- HERO -->
 <div id="hero">
   <div class="grid-bg"></div>
+  <canvas id="ai-bg" aria-hidden="true"></canvas>
   <div class="hero-glow"></div>
 
   <div class="press-start">▶ PRESS START ◀</div>
 
   <h1 class="hero-name">MAIMOON ISHTIAQ</h1>
-  <div class="hero-title">UNITY DEVELOPER &nbsp;|&nbsp; GAME ENGINEER</div>
+  <div class="hero-title">UNITY DEVELOPER &nbsp;|&nbsp; GAMEPLAY &amp; AI SYSTEMS</div>
 
   <div class="now-playing">
     <span class="np-tag">NOW PLAYING</span> &nbsp;·&nbsp; Building live word-puzzle titles in <b>Cerberus X</b> for <b>PeopleFun</b> (TripleDot Games)
   </div>
 
+  <div class="boot-log" id="bootLog" aria-hidden="true"></div>
   <div class="hero-stats">
     <div class="hstat">
-      <span class="hstat-val">5+</span>
+      <span class="hstat-val">5.5</span>
       <span class="hstat-lbl">YRS EXPERIENCE</span>
     </div>
     <div class="hstat">
       <span class="hstat-val">300M+</span>
-      <span class="hstat-lbl">TOTAL DOWNLOADS</span>
+      <span class="hstat-lbl">SCARY TEACHER 3D DOWNLOADS</span>
     </div>
     <div class="hstat">
-      <span class="hstat-val">7</span>
-      <span class="hstat-lbl">SHIPPED TITLES</span>
+      <span class="hstat-val">8</span>
+      <span class="hstat-lbl">LIVE GAMES WORKED ON</span>
     </div>
     <div class="hstat">
-      <span class="hstat-val">4.6★</span>
-      <span class="hstat-lbl">AVG STORE RATING</span>
+      <span class="hstat-val">60 FPS</span>
+      <span class="hstat-lbl">UP FROM 30 ON LOW-END ANDROID</span>
     </div>
   </div>
 
   <div class="hero-btns">
     <a href="#projects" class="btn">▶ VIEW PROJECTS</a>
-    <a href="https://drive.google.com/file/d/1ZnxYamFoymFUWJ9kJKP5H7bHIgfa0BQB/view" target="_blank" class="btn btn-secondary">⬇ DOWNLOAD CV</a>
+    <a href="cv/Maimoon_Ishtiaq_CV.pdf" target="_blank" class="btn btn-secondary">⬇ DOWNLOAD CV</a>
   </div>
 
   <div class="scroll-hint">▼ SCROLL TO CONTINUE ▼</div>
@@ -963,10 +987,10 @@ footer span { color: var(--accent); }
   </div>
   <div class="about-grid reveal">
     <div class="about-text">
-      <p>I'm a <strong>Unity Developer</strong> based in Lahore, Pakistan — currently working for <strong>Userwise</strong> on live mobile titles for <strong>PeopleFun</strong>, a TripleDot Games subsidiary.</p>
-      <p>My work spans from maintaining and extending <strong>10M+ download word-puzzle titles</strong> to contributing to viral hits like <strong>Scary Teacher 3D</strong> (300M+ global downloads) at GenITeam Solutions.</p>
-      <p>I work at the <strong>engine level</strong> in Cerberus X — PeopleFun's proprietary in-house technology — alongside a cross-timezone team between Pakistan and Germany. I leverage <strong>Cursor AI</strong> for workflow automation and AI-assisted development.</p>
-      <p>Specialties: multiplayer systems, ad mediation, live ops, IAP, performance optimisation, and scalable game architecture using SOLID principles.</p>
+      <p>I'm a <strong>Unity and C# developer</strong> based in Lahore, Pakistan, with 5.5 years on free-to-play mobile games. I currently work at <strong>UserWise</strong> on four live word games for <strong>PeopleFun</strong>, a Tripledot studio. I'm a Canada Express Entry candidate, open to relocating, and available for remote work.</p>
+      <p>My work spans from maintaining and extending <strong>10M+ download word-puzzle titles</strong> to working on the live team of <strong>Scary Teacher 3D</strong> (300M+ downloads) at GenITeam Solutions.</p>
+      <p>I work at the <strong>engine level</strong> in Cerberus X — PeopleFun's proprietary in-house technology — alongside a cross-timezone team between Pakistan and Germany. I use AI coding tools (Copilot, Cursor) every day.</p>
+      <p>Strongest in: gameplay systems, ad mediation and IAP, live ops, and getting games to 60 FPS on low-end Android.</p>
     </div>
     <div class="char-card">
       <div class="char-avatar">MI</div>
@@ -981,8 +1005,8 @@ footer span { color: var(--accent); }
         <div class="stat-bar-track"><div class="stat-bar-fill blue" style="width:90%"></div></div>
       </div>
       <div class="stat-bar">
-        <div class="stat-bar-label"><span>Multiplayer Systems</span><span>80</span></div>
-        <div class="stat-bar-track"><div class="stat-bar-fill orange" style="width:80%"></div></div>
+        <div class="stat-bar-label"><span>Gameplay Systems / AI</span><span>88</span></div>
+        <div class="stat-bar-track"><div class="stat-bar-fill orange" style="width:88%"></div></div>
       </div>
       <div class="stat-bar">
         <div class="stat-bar-label"><span>Monetisation / Ads</span><span>88</span></div>
@@ -1010,17 +1034,18 @@ footer span { color: var(--accent); }
         <span class="tag hot">Unity3D</span>
         <span class="tag hot">Cerberus X</span>
         <span class="tag">C#</span>
-        <span class="tag">ECS/DOTS</span>
-        <span class="tag">AR (Vuforia)</span>
+        <span class="tag">Unity Addressables</span>
+        <span class="tag">Custom Editor Tools</span>
       </div>
     </div>
     <div class="skill-panel">
-      <div class="skill-cat">🌐 MULTIPLAYER</div>
+      <div class="skill-cat">🎮 GAMEPLAY</div>
       <div class="skill-tags">
-        <span class="tag hot">Photon PUN2</span>
-        <span class="tag hot">Nakama Cloud</span>
-        <span class="tag">Netcode for GO</span>
-        <span class="tag">Firebase RTDB</span>
+        <span class="tag hot">Character &amp; Input Controllers</span>
+        <span class="tag hot">FSM / Behaviour-Tree AI</span>
+        <span class="tag">NavMesh &amp; A*</span>
+        <span class="tag">Vehicle AI</span>
+        <span class="tag">Photon PUN2 (personal project)</span>
       </div>
     </div>
     <div class="skill-panel orange">
@@ -1031,6 +1056,7 @@ footer span { color: var(--accent); }
         <span class="tag">Unity IAP</span>
         <span class="tag">Ads Mediation</span>
         <span class="tag">Live Ops</span>
+        <span class="tag">A/B Testing (Remote Config)</span>
       </div>
     </div>
     <div class="skill-panel orange">
@@ -1047,8 +1073,8 @@ footer span { color: var(--accent); }
     <div class="skill-panel">
       <div class="skill-cat">🤖 AI & TOOLING</div>
       <div class="skill-tags">
-        <span class="tag hot">Cursor AI</span>
-        <span class="tag">AI Automation</span>
+        <span class="tag hot">Copilot / Cursor</span>
+        <span class="tag">JIRA</span>
         <span class="tag">Jenkins CI</span>
         <span class="tag">Git / GitFlow</span>
         <span class="tag">Plastic SCM</span>
@@ -1058,6 +1084,8 @@ footer span { color: var(--accent); }
       <div class="skill-cat">📊 ANALYTICS & DEBUG</div>
       <div class="skill-tags">
         <span class="tag">Firebase Analytics</span>
+        <span class="tag">AppsFlyer</span>
+        <span class="tag">Adjust</span>
         <span class="tag">BugSnag</span>
         <span class="tag">Performance Profiling</span>
         <span class="tag">ANR/Crash Reduction</span>
@@ -1066,10 +1094,45 @@ footer span { color: var(--accent); }
   </div>
 </section>
 
+<!-- AI MODULE -->
+<section id="ai">
+  <div class="section-header reveal">
+    <span class="section-tag">// 003</span>
+    <h2 class="section-title">AI MODULE</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="ai-grid reveal">
+    <div class="ai-panel">
+      <h3>🤖 GAME AI I BUILD</h3>
+      <ul>
+        <li><strong>FSM enemy behaviour</strong> and <strong>vehicle AI</strong> for Anti-Terrorism Commando (offline FPS)</li>
+        <li><strong>FSM enemy AI</strong> for Scary Robber and Nick and Tani</li>
+        <li><strong>Behaviour trees</strong> for layered decision-making</li>
+        <li><strong>NavMesh and A*</strong> pathfinding for patrols and chases</li>
+      </ul>
+    </div>
+    <div class="ai-panel">
+      <h3>⚡ AI IN MY WORKFLOW</h3>
+      <ul>
+        <li>Use <strong>GitHub Copilot, Cursor, ChatGPT and Claude</strong> every day</li>
+        <li>Faster boilerplate, refactors, editor tools and debugging</li>
+        <li>Every AI-written line is reviewed and tested before it ships</li>
+      </ul>
+    </div>
+    <div class="arena-wrap">
+      <div class="arena-head">
+        <span>▶ LIVE DEMO · ENEMY FSM · move your cursor (or tap) into the arena</span>
+        <span class="arena-state" id="arenaState">PATROL</span>
+      </div>
+      <canvas id="arena"></canvas>
+    </div>
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section id="projects">
   <div class="section-header reveal">
-    <span class="section-tag">// 003</span>
+    <span class="section-tag">// 004</span>
     <h2 class="section-title">SELECT YOUR LEVEL</h2>
     <div class="section-line"></div>
   </div>
@@ -1086,7 +1149,7 @@ footer span { color: var(--accent); }
         <div class="level-title">WORD STACKS</div>
         <div class="level-studio">PeopleFun / TripleDot · Cerberus X</div>
         <div class="level-desc">Live word-puzzle title with 10M+ downloads, maintained and extended while running in production.</div>
-        <div class="level-role"><b>MY ROLE:</b> Engine-level feature development in Cerberus X. Shipped the COPPA/GDPR age-verification flow, integrated native platform APIs, and handle ongoing live maintenance with a cross-timezone team.</div>
+        <div class="level-role"><b>MY ROLE:</b> Engine-level feature development in Cerberus X. Built an engine-level COPPA/GDPR age-verification flow (live behind a remote-config switch), and ship content updates and production fixes with the team in Germany.</div>
         <div class="level-meta">
           <span class="lmeta">⭐ <strong>4.6★</strong></span>
           <span class="lmeta">📥 <strong>10M+</strong></span>
@@ -1106,7 +1169,7 @@ footer span { color: var(--accent); }
         <div class="level-title">WORD CHUMS</div>
         <div class="level-studio">PeopleFun / TripleDot · Cerberus X</div>
         <div class="level-desc">Long-running multiplayer word board game with turn-based matches and team play.</div>
-        <div class="level-role"><b>MY ROLE:</b> Backend API integration and client-side feature work in Cerberus X. Ship and verify releases across both Android and iOS, plus production bug fixing on a live player base.</div>
+        <div class="level-role"><b>MY ROLE:</b> Built the client side of a server-backed daily reward with the backend developer, so reward state can't be changed on the device; it is now in an A/B test. Production fixes on Android and iOS.</div>
         <div class="level-meta">
           <span class="lmeta">⭐ <strong>4.6★</strong></span>
           <span class="lmeta">📥 <strong>1M+</strong></span>
@@ -1149,7 +1212,7 @@ footer span { color: var(--accent); }
         <div class="level-title">SCARY TEACHER 3D</div>
         <div class="level-studio">GenITeam Solutions / ZNK Games · Unity3D</div>
         <div class="level-desc">One of Pakistan's most successful mobile titles globally, with 300M+ downloads worldwide.</div>
-        <div class="level-role"><b>MY ROLE:</b> Gameplay programmer on the live team. Built core game systems, booster mechanics, and IAP modules that had to hold up at hundreds of millions of installs, plus custom Unity editor tools for the content pipeline.</div>
+        <div class="level-role"><b>MY ROLE:</b> Programmer on the live team. Built boosters, IAP modules and custom Unity editor tools for the content pipeline.</div>
         <div class="level-meta">
           <span class="lmeta">📥 <strong>300M+</strong></span>
           <span class="lmeta">🌍 <strong>Global viral</strong></span>
@@ -1169,7 +1232,7 @@ footer span { color: var(--accent); }
         <div class="level-title">ANTI-TERRORISM COMMANDO</div>
         <div class="level-studio">Hazel Mobile · Unity3D</div>
         <div class="level-desc">Offline FPS commando shooter with mission-based combat across multiple environments.</div>
-        <div class="level-role"><b>MY ROLE:</b> Built the shooting mechanics, vehicle AI, and FSM-driven enemy behaviour from scratch, along with the character controllers. Owned the optimisation pass that holds 60fps on low-end Android.</div>
+        <div class="level-role"><b>MY ROLE:</b> Built the shooting mechanics, vehicle AI, and FSM-driven enemy behaviour from scratch, along with the character controllers. Led the optimisation pass that took it from 30 to 60 FPS on low-end Android, with a 0.47% crash rate (Google Play Console).</div>
         <div class="level-meta">
           <span class="lmeta">🤖 <strong>FSM AI</strong></span>
           <span class="lmeta">🎯 <strong>60fps</strong></span>
@@ -1184,16 +1247,16 @@ footer span { color: var(--accent); }
         <img src="img/scary-robber.png" alt="Scary Robber game icon" loading="lazy" width="78" height="78">
         <img src="img/nick-tani.png" alt="Nick and Tani game icon" loading="lazy" width="78" height="78">
         <span class="level-num">LVL 06</span>
-        <span class="level-badge">&lt;0.5% CRASH</span>
+        <span class="level-badge">FSM AI</span>
       </div>
       <div class="level-body">
         <div class="level-title">SCARY ROBBER & NICK AND TANI</div>
         <div class="level-studio">GenITeam Solutions / ZNK Games · Unity3D</div>
-        <div class="level-desc">Two titles from the Scary Teacher universe, both shipped and maintained live.</div>
-        <div class="level-role"><b>MY ROLE:</b> Full game systems engineering — Mystery Box modules, booster systems, and IAP integration, with multiplayer built on Photon PUN2. Drove crash rates below 0.5% and mentored juniors on the team.</div>
+        <div class="level-desc">Two titles from the Scary Teacher universe.</div>
+        <div class="level-role"><b>MY ROLE:</b> Built game systems, controllers and FSM enemy AI for Scary Robber, and for Nick and Tani through soft launch. Mentored junior developers on the team.</div>
         <div class="level-meta">
-          <span class="lmeta">💥 <strong>&lt;0.5% crash</strong></span>
-          <span class="lmeta">🎮 <strong>Multiplayer</strong></span>
+          <span class="lmeta">🤖 <strong>FSM AI</strong></span>
+          <span class="lmeta">🎮 <strong>Gameplay</strong></span>
           <span class="lmeta">🗓 <strong>2021–22</strong></span>
         </div>
         <div class="level-store-links">
@@ -1209,79 +1272,81 @@ footer span { color: var(--accent); }
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-header reveal">
-    <span class="section-tag">// 004</span>
+    <span class="section-tag">// 005</span>
     <h2 class="section-title">XP LOG</h2>
     <div class="section-line"></div>
   </div>
   <div class="timeline reveal">
-
     <div class="tl-item">
       <div class="tl-date">01/2026 — PRESENT</div>
-      <div class="tl-company">USERWISE — REMOTE (PK/DE)</div>
-      <div class="tl-role">Cerberus X / Unity Developer · Client: PeopleFun (TripleDot)</div>
+      <div class="tl-company">USERWISE — LAHORE</div>
+      <div class="tl-role">Unity Developer · Client: PeopleFun (a Tripledot studio)</div>
       <ul class="tl-bullets">
-        <li>Maintaining <strong>4 live titles</strong> — Word Stacks (10M+ DL, 4.6★), Word Chums, Word Flowers, Word Vistas</li>
-        <li>Engine-level development inside <strong>Cerberus X</strong>, PeopleFun's proprietary technology</li>
-        <li>Shipped <strong>age-verification system</strong> (COPPA/GDPR) across multiple titles</li>
-        <li>Cross-timezone agile collaboration with team in <strong>Germany</strong></li>
-        <li>AI-assisted workflows using <strong>Cursor AI</strong> for automation and delivery speed</li>
+        <li>Maintain <strong>4 live word games</strong> (Word Stacks 10M+ downloads, Word Chums 1M+, Word Flowers, Word Vistas) in PeopleFun's in-house <strong>Cerberus X</strong> engine</li>
+        <li>Built the client side of a <strong>server-backed daily reward</strong> in Word Chums; now in an A/B test (Firebase Remote Config)</li>
+        <li>Built an engine-level <strong>age-verification flow</strong> (COPPA/GDPR) in Word Stacks, live behind a remote-config switch</li>
+        <li>Ship content updates and production fixes with the team in <strong>Germany</strong></li>
       </ul>
     </div>
-
     <div class="tl-item past">
       <div class="tl-date">04/2023 — 12/2025</div>
       <div class="tl-company">HAZEL MOBILE — LAHORE</div>
       <div class="tl-role">Senior Unity Developer</div>
       <ul class="tl-bullets">
-        <li>Built swipe input controller sustaining <strong>60fps on low-end Android</strong></li>
-        <li>Integrated <strong>AppLovin MaxSDK</strong> mediation — optimised eCPM and fill rates</li>
-        <li>Built <strong>Nakama multiplayer</strong> backend for real-time matchmaking and auth</li>
-        <li>Designed reward systems and progression mechanics supporting live-ops cycles</li>
+        <li>Built shooting mechanics, vehicle AI, FSM enemy behaviour and character controllers for <strong>Anti-Terrorism Commando</strong> (offline FPS)</li>
+        <li>Led its optimisation pass: <strong>30 → 60 FPS on low-end Android</strong>, 0.47% crash rate</li>
+        <li>Rewrote a live puzzle game's swipe input controller: <strong>30 → 60 FPS</strong> on mid- and low-end Android</li>
+        <li>Integrated <strong>AppLovin MAX</strong> mediation across the studio's games; eCPM rose about 5%</li>
+        <li>Led 2 junior developers and reviewed the live-ops system they built</li>
       </ul>
     </div>
-
-    <div class="tl-item past">
-      <div class="tl-date">03/2021 — 10/2022</div>
-      <div class="tl-company">GENITEAM SOLUTIONS — LAHORE</div>
-      <div class="tl-role">Unity Developer</div>
-      <ul class="tl-bullets">
-        <li>Contributed to <strong>Scary Teacher 3D — 300M+ downloads</strong> globally</li>
-        <li>Maintained crash rates <strong>below 0.5%</strong> across Scary Robber and Nick and Tani</li>
-        <li>Led sprints, mentored juniors, managed <strong>App Store & Google Play</strong> releases</li>
-        <li>FSM AI, character controllers, custom Unity editor tools</li>
-      </ul>
-    </div>
-
     <div class="tl-item past">
       <div class="tl-date">10/2022 — 03/2023</div>
       <div class="tl-company">SABLO STUDIO — LAHORE</div>
-      <div class="tl-role">Unity Developer</div>
+      <div class="tl-role">Software Engineer</div>
       <ul class="tl-bullets">
-        <li>Built reusable <strong>UI Tool Framework</strong> and custom Ads Mediation package</li>
-        <li>Led code reviews, R&D on Unity plugins, resolved critical performance bottlenecks</li>
+        <li>Built a reusable <strong>UI framework and ad-mediation package</strong>; new-game development time fell about 50% (2 weeks to 1)</li>
+        <li>Used Unity Addressables in an idle tycoon game; built a playable ad; ran code reviews and set coding standards</li>
       </ul>
     </div>
-
+    <div class="tl-item past">
+      <div class="tl-date">03/2021 — 10/2022</div>
+      <div class="tl-company">GENITEAM SOLUTIONS (ZNK GAMES) — LAHORE</div>
+      <div class="tl-role">Software Engineer (02/2022 – 10/2022) · Associate Software Engineer (03/2021 – 02/2022)</div>
+      <ul class="tl-bullets">
+        <li>On the <strong>Scary Teacher 3D</strong> live team (300M+ downloads): boosters, IAP modules, content editor tools</li>
+        <li>Game systems, controllers and FSM enemy AI for Scary Robber, and Nick and Tani through soft launch</li>
+        <li>Mentored 5-6 junior developers; handled <strong>App Store &amp; Google Play</strong> releases; Employee of the Month 2022</li>
+      </ul>
+    </div>
+    <div class="tl-item past">
+      <div class="tl-date">08/2020 — 01/2021</div>
+      <div class="tl-company">EARLIER</div>
+      <div class="tl-role">Unity Developer, The Gaminators Group (11/2020 – 01/2021) · M-Labs Fellow, Mindstorm Studios (08 – 10/2020)</div>
+      <ul class="tl-bullets">
+        <li>Built <strong>Mr Trouble</strong> in a team of 3 for Rookie Game Jam 2020</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- EDUCATION -->
 <section id="education">
   <div class="section-header reveal">
-    <span class="section-tag">// 005</span>
+    <span class="section-tag">// 006</span>
     <h2 class="section-title">PLAYER PROFILE</h2>
     <div class="section-line"></div>
   </div>
   <div class="edu-grid reveal">
     <div class="edu-card">
       <div class="edu-cat">🎓 EDUCATION</div>
-      <div class="edu-degree">BS COMPUTER SCIENCE</div>
-      <div class="edu-school">University of Central Punjab — Lahore, Pakistan</div>
-      <div class="edu-years">2017 — 2021</div>
+      <div class="edu-degree">BS COMPUTER &amp; INFORMATION SCIENCES</div>
+      <div class="edu-school">COMSATS University — Lahore, Pakistan (WES assessed)</div>
+      <div class="edu-years">2016 — 2020</div>
     </div>
     <div class="edu-card orange">
       <div class="edu-cat">🗣 LANGUAGES</div>
-      <div class="lang-row"><span>English</span><span class="lang-level">PROFESSIONAL</span></div>
+      <div class="lang-row"><span>English</span><span class="lang-level">PROFESSIONAL (IELTS 7.0+)</span></div>
       <div class="lang-row"><span>Urdu</span><span class="lang-level">NATIVE</span></div>
       <div class="lang-row"><span>Punjabi</span><span class="lang-level">NATIVE</span></div>
     </div>
@@ -1291,7 +1356,7 @@ footer span { color: var(--accent); }
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-header reveal">
-    <span class="section-tag">// 006</span>
+    <span class="section-tag">// 007</span>
     <h2 class="section-title">INSERT COIN TO CONNECT</h2>
     <div class="section-line"></div>
   </div>
@@ -1307,13 +1372,13 @@ footer span { color: var(--accent); }
       <a href="https://www.upwork.com/freelancers/maimoonishtiaq04" target="_blank" class="contact-link">
         <div class="cl-icon">up</div> Upwork — maimoonishtiaq04
       </a>
-      <a href="https://drive.google.com/file/d/1ZnxYamFoymFUWJ9kJKP5H7bHIgfa0BQB/view" target="_blank" class="contact-link">
+      <a href="cv/Maimoon_Ishtiaq_CV.pdf" target="_blank" class="contact-link">
         <div class="cl-icon">cv</div> Download CV (PDF)
       </a>
     </div>
     <div class="hire-panel">
       <h3>READY TO HIRE?</h3>
-      <p>Open to senior Unity Developer roles, game engineering contracts, and freelance projects. Experienced in live mobile titles, multiplayer systems, and cross-timezone teams.</p>
+      <p>Open to senior Unity Developer roles, remote full-time or contract, and relocation (Canada Express Entry candidate). Experienced in live mobile games, monetisation and performance, and cross-timezone teams.</p>
       <a href="mailto:moonishtiaq5@gmail.com" class="hire-email">moonishtiaq5@gmail.com</a>
       <div class="avail-badge">
         <div class="avail-dot"></div>
@@ -1389,6 +1454,67 @@ const type = () => {
   if(i < text.length) { typeEl.textContent += text[i++]; setTimeout(type, 60); }
 };
 setTimeout(type, 900);
+
+// ── AI LAYER: hero agents ──
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(() => {
+  const c = document.getElementById('ai-bg'); if(!c) return;
+  const x = c.getContext('2d'); let W, H, nodes = [];
+  const size = () => { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight;
+    nodes = Array.from({length: Math.min(40, Math.floor(W/35))}, () => ({x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.4, vy: (Math.random()-.5)*.4})); };
+  size(); window.addEventListener('resize', size);
+  const draw = () => {
+    x.clearRect(0,0,W,H);
+    for(const n of nodes){ n.x += n.vx; n.y += n.vy; if(n.x<0||n.x>W) n.vx*=-1; if(n.y<0||n.y>H) n.vy*=-1; }
+    for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i], b=nodes[j], d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){ x.strokeStyle = 'rgba(0,200,255,'+(0.18*(1-d/130))+')'; x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke(); }
+    }
+    for(const n of nodes){ x.fillStyle = 'rgba(0,245,160,0.7)'; x.fillRect(Math.round(n.x)-2, Math.round(n.y)-2, 4, 4); }
+    if(!reduceMotion) requestAnimationFrame(draw);
+  };
+  draw();
+})();
+
+// ── boot log ──
+(() => {
+  const el = document.getElementById('bootLog'); if(!el) return;
+  const lines = ['> loading enemy_fsm.cs ... <span class="ok">OK</span>', '> baking navmesh ... <span class="ok">OK</span>', '> ai_copilot: <span class="ok">ONLINE</span> &nbsp;·&nbsp; target: 60 FPS'];
+  let k = 0; const next = () => { el.innerHTML = lines[k]; k = (k+1) % lines.length; };
+  next(); if(!reduceMotion) setInterval(next, 2200);
+})();
+
+// ── arena: enemy FSM demo (PATROL -> CHASE -> ATTACK) ──
+(() => {
+  const c = document.getElementById('arena'); if(!c) return;
+  const x = c.getContext('2d'), label = document.getElementById('arenaState');
+  let W, H; const size = () => { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; }; size(); window.addEventListener('resize', size);
+  const e = {x: 60, y: 110, wp: 0, state: 'PATROL'}; let p = null, shots = [];
+  const wps = () => [[60,60],[W-60,60],[W-60,H-60],[60,H-60]];
+  const pos = ev => { const r = c.getBoundingClientRect(), t = ev.touches ? ev.touches[0] : ev; p = {x: t.clientX - r.left, y: t.clientY - r.top}; };
+  c.addEventListener('mousemove', pos); c.addEventListener('touchmove', pos, {passive:true});
+  c.addEventListener('mouseleave', () => p = null); c.addEventListener('touchend', () => p = null);
+  const setState = s => { if(e.state !== s){ e.state = s; label.textContent = s; label.className = 'arena-state ' + s.toLowerCase(); } };
+  const move = (tx, ty, sp) => { const d = Math.hypot(tx-e.x, ty-e.y); if(d > 1){ e.x += (tx-e.x)/d*sp; e.y += (ty-e.y)/d*sp; } return d; };
+  let t = 0;
+  const loop = () => {
+    t++; x.clearRect(0,0,W,H);
+    const d = p ? Math.hypot(p.x-e.x, p.y-e.y) : Infinity;
+    if(d < 45) setState('ATTACK'); else if(d < 150) setState('CHASE'); else setState('PATROL');
+    if(e.state === 'PATROL'){ const w = wps()[e.wp]; if(move(w[0], w[1], 1.6) < 3) e.wp = (e.wp+1) % 4; }
+    else if(e.state === 'CHASE') move(p.x, p.y, 2.4);
+    else if(t % 20 === 0) shots.push({x: e.x, y: e.y, vx: (p.x-e.x)/d*6, vy: (p.y-e.y)/d*6, life: 30});
+    x.strokeStyle = e.state === 'PATROL' ? 'rgba(0,245,160,0.25)' : e.state === 'CHASE' ? 'rgba(255,215,0,0.35)' : 'rgba(255,107,53,0.45)';
+    x.beginPath(); x.arc(e.x, e.y, 150, 0, Math.PI*2); x.stroke();
+    shots = shots.filter(s => s.life-- > 0); x.fillStyle = '#ff6b35';
+    for(const s of shots){ s.x += s.vx; s.y += s.vy; x.fillRect(s.x-2, s.y-2, 4, 4); }
+    x.fillStyle = e.state === 'ATTACK' ? '#ff6b35' : e.state === 'CHASE' ? '#ffd700' : '#00f5a0';
+    x.fillRect(e.x-8, e.y-8, 16, 16); x.fillStyle = '#0a0a0f'; x.fillRect(e.x-5, e.y-4, 3, 3); x.fillRect(e.x+2, e.y-4, 3, 3);
+    if(p){ x.fillStyle = '#00c8ff'; x.fillRect(p.x-6, p.y-6, 12, 12); }
+    requestAnimationFrame(loop);
+  };
+  loop();
+})();
 </script>
 </body>
 </html>
